@@ -7,8 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ry_player_v5.zip
-      - run: grep -c "patch old plugins" tools/patch_android.py
+      - run: unzip -o ry_player_v6.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,10 +17,16 @@ jobs:
           channel: stable
           cache: true
       - run: flutter create --org com.aram --project-name ry_player --platforms android .
+      - name: Keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/ry-release.jks
       - run: python3 tools/patch_android.py
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
-      - run: flutter build apk --release
+      - name: Build
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KS_ALIAS: ryplayer
+        run: flutter build apk --release --build-number=${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: RY-Player-apk
