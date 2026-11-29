@@ -7,7 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ry_player_stage1.zip
+      - run: unzip -o ry_player_v5.zip
+      - run: grep -c "patch old plugins" tools/patch_android.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
