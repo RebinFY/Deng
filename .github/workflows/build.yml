@@ -7,11 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip newest source
-        run: |
-          ZIP=$(ls ry_player_v*.zip | sort -V | tail -1)
-          echo "Using $ZIP"
-          unzip -o "$ZIP"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
