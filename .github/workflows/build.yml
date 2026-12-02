@@ -7,6 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip newest source (only if a zip exists)
+        run: |
+          ZIP=$(ls ry_player_v*.zip 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$ZIP" ]; then echo "Using $ZIP"; unzip -o "$ZIP"; else echo "No zip - using repo files"; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
